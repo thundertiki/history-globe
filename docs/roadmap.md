@@ -1,6 +1,6 @@
 # Roadmap
 
-The ordered feature plan and strategy. Read before picking the next feature.
+The ordered feature plan. Read before picking the next feature.
 
 Work top to bottom. Tick items off here and move the one being worked on into `docs/next.md`.
 
@@ -33,12 +33,6 @@ Work top to bottom. Tick items off here and move the one being worked on into `d
 - [ ] Clean `pipeline/unmatched.txt` (blank lines, fragments like "(Russian and Japanese claim)"), then give
       peoples/cultures a plain "people / culture" card without a Wikipedia link.
 
-## Strategy
-- **Stay free and non-commercial for now.** CShapes (CC BY-NC-SA) gives the best data (day-exact borders 1886 to
-  2019) and rules out ads, paid features and in-app purchases. We will not ask the CShapes authors for a licence.
-- **Make the free app feature rich** (sections 2 to 4 above), then release.
-- **Ko-fi donation link** (voluntary, no features behind it): https://ko-fi.com/J2Y62A9SV0 (in About, the menu and
-  the README); a web page link is still to do.
-- **Paid features only if we find comparably good free-to-sell data.** Plan and evidence: `docs/market-research.md`
-  (Cliopatria CC BY base + Wikidata day dates + our overrides + filtered OpenHistoricalMap). Trial data is in
-  git-ignored `pipeline/raw/cliopatria/`; probes in `pipeline/probes/`. Revisit when the free app's feature list is done.
+## Donation link
+- Ko-fi (voluntary, no features behind it): https://ko-fi.com/J2Y62A9SV0 (in About, the menu and the README); a web page
+  link is still to do.
