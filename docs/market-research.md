@@ -1,4 +1,7 @@
-# Data alternatives and competitors (scan of 2026-11-07)
+# Data alternatives and competitors
+
+Sellable-data options, competitors and money signals. Read before changing data sources or the strategy in
+`docs/roadmap.md`. Figures are from a scan made on 2026-11-07.
 
 Method: the `scanning-game-trends` protocol (dated, sourced, lifecycle-placed), adapted from mobile games to a
 history atlas app. Store charts and download figures were not available, so market-size claims are thin. Anything
@@ -38,22 +41,19 @@ No Android app showing borders by date turned up (store search not possible here
 - **Offline, free, fast on Android and iOS** (web app installs; APK sideloads). The paid iOS competitor stops at 1900.
 - **Day-exact borders 1886 to 2019** with a "Next change" button and outlined changes: no competitor found does this.
 - **Search by name with jump-to-date**, event dots, early-human layer back to 300,000 BC, share links.
-- **Gaps to build:** rulers and capitals, guided tours, quizzes, compare-two-dates.
+- **Gaps to build:** quizzes, compare-two-dates.
 
 ## 4. Money signals
 
 - GeoGuessr (owns Seterra): subscription is its main revenue; a Swedish report (March 2026, secondary) says 50% revenue growth and about 190 MSEK profit; Dealroom puts revenue at $10 to 50M. Seterra is estimated at 2M installs, 46K MAU, free with a paid ad-free tier ([AppGoblin](https://appgoblin.info/apps/com.seterra), estimates).
 - No reliable figures for history quiz apps. Quizzes plausibly monetize as a subscription or a one-off unlock, but that requires dropping CShapes first.
 
-## 5. Next actions
+## 5. Still to check
 
-1. Download Cliopatria v0.2.1 and compare 1914, 1945, 1990 against CShapes (geometry quality, polity names, size after simplifying).
-2. Read the Cliopatria paper (Scientific Data 12, 247, 2025) for accuracy limits.
-3. Check the DRUM licence page and OHM coverage for 1886 to 2019.
-4. Look at Google Play and the App Store by hand for competitors' ratings and prices.
-5. Decide: stay free and non-commercial (donations only), or plan a Cliopatria-based commercial build.
+1. The DRUM licence page and OHM coverage for 1886 to 2019.
+2. Google Play and the App Store by hand for competitors' ratings and prices.
 
-## 6. Cliopatria trial (2026-11-07)
+## 6. Cliopatria trial
 
 Downloaded v0.2.1 (Zenodo 10.5281/zenodo.23128623, licence field `cc-by-4.0`, `LICENSE.md` says CC BY 4.0) into
 git-ignored `pipeline/raw/cliopatria/` (zip 299 MB; `cliopatria_polities_only_v021.geojson` 173 MB). Probes:
@@ -85,7 +85,7 @@ weaker for fine date precision and for 1900-1945 colonies. Worth a prototype bra
 **Unanswered:** accuracy against historians' maps; why areas overlap; what MemberOf does to the drawing order;
 whether a gap year (Germany 1945 to 1949) is common.
 
-## 7. Is there anything better? Could we build our own? (2026-11-07)
+## 7. Is there anything better? Could we build our own?
 
 **More granular global sources: none found.** CShapes 2.0 calls itself the only global GIS dataset of historical
 borders (1886 to 2019, day-exact). Everything else is regional or snapshots: Euratlas (Europe from AD 0, 150 EUR per
@@ -106,7 +106,7 @@ location and extent in particular years. No formal accuracy measure found.
 **Building our own on top (hybrid), cheapest first:**
 1. Snap Cliopatria polity start and end years to exact days using Wikidata inception and dissolution dates (CC0).
    Gives day-exact appearance and disappearance of states, not day-exact border shifts.
-2. Add a hand-kept `pipeline/overrides` set for known gaps (Germany 1945 to 1949, colonies in 1914), composed from
+2. Add a hand-kept set of pipeline override files for known gaps (Germany 1945 to 1949, colonies in 1914), composed from
    Natural Earth admin-1 (public domain) plus cited treaty dates. A few dozen events cover the famous ones.
 3. Contribute and consume through OpenHistoricalMap (CC0): fixes help everyone and come back to us.
 4. Do not derive from CShapes for a paid build. Its dates are facts, but the border selection is covered by the
@@ -114,7 +114,7 @@ location and extent in particular years. No formal accuracy measure found.
 Fully hand-built day-exact borders worldwide (1886 to 2019 has well over a thousand CShapes shapes) is a multi-year
 job and not realistic for one person without community help.
 
-## 8. Cliopatria + OpenHistoricalMap + Wikidata: enough? (2026-11-07)
+## 8. Cliopatria + OpenHistoricalMap + Wikidata: enough?
 
 **Wikidata day-precision test** (`pipeline/probes/cliopatria-wikidata-dates.mjs`, queried the Wikidata Query Service
 for P571 inception and P576 dissolved dates of Cliopatria's polities):
@@ -135,16 +135,14 @@ optional `:edtf` range tags; changing shapes are grouped with chronology relatio
 `license=*` tag says CC BY or CC BY-SA. Not verified: whether Cliopatria (CC BY) may be imported into OHM, how many
 countries have 1886 to 2019 borders, or how many OHM boundaries carry `wikidata=*` tags for matching to Cliopatria.
 
-**Possible shortcut not yet tried:** ask the CShapes authors (ETH Zurich) whether they grant a commercial licence.
-
-## 9. Correction and the plan (2026-11-07)
+## 9. Correction and the plan
 
 **Wikidata dates, rerun with start/end time too (P580, P582):** start date present for 1,187 of 1,420 polities
 (84%), end date for 989 of the 1,231 that ended (80%). Most are year or century precision because the sources only
 give that; day precision is 295 starts and 218 ends overall, but 166 of 260 (64%) for states that began after 1850.
 So Wikidata is not missing dates; it mostly lacks *days* for old states, which also don't exist in the sources.
 
-**Decision (2026-11-07): we are not asking the CShapes authors for a licence.**
+**Decision: we are not asking the CShapes authors for a licence.**
 
 **OpenHistoricalMap, exactly what a monetized app may use:** features with no `license` tag (CC0, the default) and
 features tagged `license=CC BY` (keep the credit). Leave out `CC BY-SA` features (share-alike on the data used) and
@@ -155,7 +153,7 @@ is public domain / unrestricted. Contributions we make would be CC0.
 antiquity to 2024, replacing historical-basemaps and CShapes. Exact start and end days come from Wikidata
 (P571/P580 and P576/P582, CC0), snapping each polity's appearance and disappearance to the day where Wikidata has
 one (about two thirds of states since 1850) and to the year otherwise. Names, summaries, links and events keep
-coming from Wikipedia and Wikidata. Gaps are fixed in our own `pipeline/overrides` files with cited treaty dates
+coming from Wikipedia and Wikidata. Gaps are fixed in our own pipeline override files with cited treaty dates
 and shapes composed from Natural Earth admin-1 (public domain); regions where OpenHistoricalMap is better (filtered
 as above) are merged in. What we would fix first: Germany 1945 to 1949, merged colonies in 1914, overlapping shapes,
 file size (split by era). What we give up: day-exact border shifts inside a state's life, so "Next change" and the
