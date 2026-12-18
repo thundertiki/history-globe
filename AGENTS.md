@@ -24,6 +24,8 @@ Project state and Ben's next actions: Beacon project "History Globe".
 - C: Natural Earth (public domain), from 2020 on, and the grey land base.
 
 ## Commands
+- Linux (run with Node 24): `ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci`, `npm test`, `npm run build`. The Windows and
+  Android installers are built on the Windows PC, not on Linux.
 - `npm test` (Vitest unit tests), `npm run dev`, `npm run build`.
 - `node tests/e2e-check.mjs [shotDir]` runs headless Edge against the dev server on port 5174 (the other
   `tests/*-check.mjs` likewise).

@@ -35,6 +35,10 @@ npm install
 npm run dev
 ```
 
+On Linux (Node 24), to build and test without downloading Electron:
+`ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci`, `npm test`, `npm run build`. The Windows and Android builds are made on a
+Windows PC.
+
 Tests: `npm test`. Rebuild the data: `npm run data:fetch`, then `npm run data:build` and `npm run data:entities`.
 
 ## Licences

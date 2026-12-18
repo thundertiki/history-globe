@@ -1,1 +1,3 @@
-# cfg-lint settings (none needed). Having this file enrolls the repo: a doc finding stops a commit.
+# cfg-lint settings. Having this file enrolls the repo: a doc finding stops a commit.
+# dist-artifact is a git-ignored build output, absent until `npm run build:artifact`.
+ignore = ["history-globe/dist-artifact"]
